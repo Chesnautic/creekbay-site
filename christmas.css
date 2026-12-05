@@ -23,3 +23,10 @@ header{background:rgba(12,15,13,.84)}
 #xm-snow{position:fixed;inset:0;width:100%;height:100%;z-index:58;pointer-events:none}
 @media(prefers-reduced-motion:reduce){#xm-lights .b{animation:none}}
 @media print{#xm-lights,#xm-snow{display:none}}
+
+/* news cards sit on the pine section: keep them dark so the text reads */
+.news-item{background:rgba(8,12,10,.55);color:var(--paper)}
+.news-item:hover{background:rgba(8,12,10,.8)}
+.news-item h4,.news-item p{color:var(--paper)}
+.news-item .date,.news-item .more{color:var(--xm-bulb)}
+.news-lead p,.news-lead p a{color:var(--paper)!important}
