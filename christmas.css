@@ -1,0 +1,25 @@
+/* ===== CHRISTMAS THEME (Dec 2026) =====
+   Loaded on every page after its own styles. To go back to the normal Creek Bay look,
+   delete the christmas.css + christmas.js lines from each page (search "CHRISTMAS"). */
+:root{--ink:#0c0f0d;--accent:#e5404f;--sec-orange:#173323;--xm-red:#c8283c;--xm-pine:#173323;--xm-bulb:#ffd38a}
+body{background:radial-gradient(90% 50% at 70% 0,#16201a,transparent 70%),var(--ink)}
+header{background:rgba(12,15,13,.84)}
+::selection{background:var(--xm-red);color:#fff}
+.sec--light{background:var(--xm-pine);color:var(--paper);--ash-dk:#cdd6cf}
+.sec--light .sec-head .idx{color:var(--xm-bulb)}
+.sec--light a{color:var(--paper)}
+.marquee{background:var(--xm-red);color:#fff;border-color:var(--xm-red)}
+.marquee-track .dot{color:var(--xm-bulb)}
+.news-signup button{background:var(--xm-red);color:#fff}
+.nav-links a.xm-link{opacity:1;color:var(--xm-bulb)}
+
+/* string of lights hanging under the top bar */
+#xm-lights{position:fixed;left:0;right:0;top:var(--bar,64px);height:34px;z-index:59;pointer-events:none}
+#xm-lights svg{display:block;width:100%;height:34px;overflow:visible}
+#xm-lights .w{fill:none;stroke:#3a3a32;stroke-width:1.2}
+#xm-lights .b{animation:xmTw var(--t) ease-in-out infinite alternate;animation-delay:var(--o)}
+@keyframes xmTw{to{opacity:.28}}
+/* light snowfall over the whole page */
+#xm-snow{position:fixed;inset:0;width:100%;height:100%;z-index:58;pointer-events:none}
+@media(prefers-reduced-motion:reduce){#xm-lights .b{animation:none}}
+@media print{#xm-lights,#xm-snow{display:none}}

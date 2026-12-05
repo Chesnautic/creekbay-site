@@ -473,28 +473,8 @@
 <link href="https://fonts.googleapis.com/css2?family=VT323&display=swap" rel="stylesheet" />
 <link rel="stylesheet" href="channels/channels.css" />
 
-<!-- ===== BO6 THEME (remove this whole style block to go back to the old Creek Bay look) ===== -->
-<link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;600;700&family=Share+Tech+Mono&display=swap" rel="stylesheet" />
-<style id="bo6-theme">
-:root{--ink:#04081a;--paper:#f3f6ff;--paper-pure:#0a1230;--ash:#93a3c9;--ash-dk:#b9c6e6;--accent:#3BE56B;--sec-orange:#0b1f55;--line-d:rgba(255,255,255,.16);--line-l:rgba(255,255,255,.2);--b6-blue:#0F58C2;--b6-green:#0E7629;--b6-lime:#3BE56B}
-body{background:radial-gradient(120% 60% at 80% 0%,rgba(15,88,194,.38),transparent 60%),radial-gradient(90% 50% at 0% 100%,rgba(14,118,41,.3),transparent 60%),#04081a;background-attachment:fixed;font-family:"Chakra Petch","Archivo",system-ui,sans-serif}
-body::before{content:"";position:fixed;inset:0;z-index:1;pointer-events:none;background:repeating-linear-gradient(0deg,rgba(0,0,0,.16) 0 1px,transparent 1px 3px)}
-header{background:rgba(4,8,26,.86)}
-.nav .mark,.sec-head h2,.marquee-track span,.slogan-band p,.rel-caption .t,.rel-side-note .t1,h2,h3{font-family:"Chakra Petch","Archivo",system-ui,sans-serif!important;font-weight:700;letter-spacing:-.01em;text-transform:uppercase}
-.sec-head h2{line-height:.95}
-.sec-head h2::before{content:"// ";color:var(--b6-lime)}
-.sec-head .idx,.rel-sublabel,.rel-caption .t small,.rel-caption .status,.nav-links a,.m-label{font-family:"Share Tech Mono",ui-monospace,monospace!important}
-.sec--light{background:linear-gradient(160deg,#0F58C2 0%,#0a2f7a 45%,#0E7629 130%);color:var(--paper);--ash-dk:#cfe0ff}
-.sec--light .sec-head .idx{color:var(--b6-lime)}
-.sec{border-top:1px solid var(--line-d)}
-.cover,.tile{border-color:rgba(255,255,255,.22);clip-path:polygon(0 0,calc(100% - 16px) 0,100% 16px,100% 100%,16px 100%,0 calc(100% - 16px))}
-.cover.placeholder{background:rgba(4,8,26,.55)}
-.cover.placeholder.mystery span{color:var(--b6-lime);font-family:"Chakra Petch",sans-serif}
-.rel-caption .status{border-radius:0;border-color:var(--b6-lime);color:var(--b6-lime)}
-.marquee{background:var(--b6-lime);color:#04081a;border:0}
-.marquee-track .dot{color:#0F58C2}
-.slogan-band{background:rgba(6,14,40,.72)}
-::selection{background:var(--b6-lime);color:#04081a}
+<!-- CHRISTMAS: structural rules kept from the old takeover block -->
+<style>
 /* hero: Creek Bay logo where the spinning text used to be */
 .hero{min-height:0;padding:clamp(56px,10vh,110px) 20px clamp(56px,10vh,110px);border-top:1px solid var(--line-d)}
 .hero-logo{position:relative;z-index:2;display:flex;flex-direction:column;align-items:center;gap:22px}
@@ -502,13 +482,8 @@ header{background:rgba(4,8,26,.86)}
 .hero-tag{font:12px/1.4 "Share Tech Mono",ui-monospace,monospace;letter-spacing:.26em;text-transform:uppercase;color:var(--ash);text-align:center}
 .sr-only{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 .rel-side{display:grid;grid-template-columns:1fr 1fr;align-content:start}
-.news-item{background:rgba(4,8,26,.62)}.news-item:hover{background:rgba(4,8,26,.82)}
-.news-item h4,.news-lead h3{font-family:"Chakra Petch",sans-serif!important;text-transform:uppercase}
 .news-lead p,.sec--light a{color:var(--paper)}
-.news-signup button{background:var(--b6-lime);color:#04081a;font-family:"Chakra Petch",sans-serif}
-.tile .cap .nm{font-family:"Chakra Petch",sans-serif}
 @media(max-width:900px){.rel-side{grid-template-columns:1fr 1fr;gap:18px}.rel-side .rel-caption{flex-direction:column;gap:8px}.rel-side .rel-caption .t{font-size:16px}}
-
 /* PK logo snippet button (top-left of the logo section) */
 .pk-snip{position:absolute;left:clamp(14px,5vw,90px);top:clamp(18px,4vh,46px);z-index:4;background:none;border:0;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:10px;width:clamp(92px,24vw,150px);padding:0;color:#FD7407}
 .pk-snip-g{position:relative;display:block;width:100%;filter:drop-shadow(0 0 14px rgba(253,116,7,.55))}
@@ -523,50 +498,18 @@ header{background:rgba(4,8,26,.86)}
 .pk-snip-c{font:10px/1.4 "Share Tech Mono",ui-monospace,monospace;letter-spacing:.14em;text-transform:uppercase;text-align:center;opacity:.9}
 @media(max-width:700px){.hero{padding-top:150px}}
 @media(prefers-reduced-motion:reduce){.pk-snip-g img{animation:none!important}}
+.xm-banner{padding:calc(var(--bar,64px) + 56px) 20px 56px;text-align:center;background:radial-gradient(70% 90% at 50% 0,#1f4230,transparent 70%),#0c0f0d;border-bottom:1px solid rgba(255,255,255,.14)}
+.xm-banner h2{font:700 clamp(40px,9vw,92px)/.95 "Apple Garamond","Cormorant Garamond",Georgia,serif;margin:10px 0 14px;color:#f2efe7}
+.xm-k{font:12px/1.4 Archivo,system-ui,sans-serif;letter-spacing:.24em;text-transform:uppercase;color:#ffd38a;margin:0}
+.xm-s{max-width:36ch;margin:0 auto 24px;color:#cdd6cf}
+.xm-b{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+.xm-btn{padding:13px 22px;background:#c8283c;color:#fff;text-decoration:none;font-weight:600;border-radius:2px;border:1px solid #c8283c}
+.xm-btn.ghost{background:none;color:#f2efe7;border-color:rgba(255,255,255,.4)}
 </style>
+<link rel="stylesheet" href="christmas.css" /><!-- CHRISTMAS -->
+<script defer src="christmas.js"></script>
 </head>
 <body>
-<!-- ===== BO6 TAKEOVER: loading screen (remove this block + the #bo6-takeover section after the bo6 run) ===== -->
-<link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@700&family=Share+Tech+Mono&display=swap" rel="stylesheet" />
-<style>
-#bo6-load{position:fixed;inset:0;z-index:9999;display:flex;align-items:center;justify-content:center;background:radial-gradient(120% 80% at 70% 0%,rgba(15,88,194,.6),transparent 60%),radial-gradient(90% 70% at 0% 100%,rgba(14,118,41,.42),transparent 60%),#04081a;color:#f3f6ff;transition:opacity .45s;cursor:pointer}
-#bo6-load::after{content:"";position:absolute;inset:0;background:repeating-linear-gradient(0deg,rgba(0,0,0,.24) 0 1px,transparent 1px 3px);pointer-events:none}
-#bo6-load.done{opacity:0;pointer-events:none}
-#bo6-load .in{position:relative;z-index:1;display:inline-flex;flex-direction:column;align-items:stretch}
-#bo6-load .t{font:700 clamp(96px,30vw,230px)/.84 "Chakra Petch",Archivo,system-ui,sans-serif;letter-spacing:-.02em}
-#bo6-load .l{display:flex;justify-content:space-between;margin-top:14px;font:700 clamp(11px,3.1vw,22px)/1 "Chakra Petch",Archivo,system-ui,sans-serif}
-#bo6-load .bar{height:12px;margin-top:22px;border:1px solid rgba(255,255,255,.3);background:rgba(0,0,0,.5);overflow:hidden}
-#bo6-load .bar i{display:block;height:100%;width:0;background:repeating-linear-gradient(-45deg,#3BE56B 0 10px,#1fb84e 10px 20px)}
-#bo6-load .p{display:flex;justify-content:space-between;margin-top:9px;font:12px/1 "Share Tech Mono",monospace;letter-spacing:.24em;color:rgba(255,255,255,.75)}
-#bo6-takeover{padding-top:var(--bar);background:#04081a}
-#bo6-takeover iframe{display:block;width:100%;height:1500px;border:0}
-@media(min-width:900px){#bo6-takeover iframe{height:1020px}}
-</style>
-<div id="bo6-load" role="status" aria-label="BO6, Creek Bay Records, loading">
-  <div class="in">
-    <div class="t">BO6</div>
-    <div class="l" aria-hidden="true"><span>C</span><span>R</span><span>E</span><span>E</span><span>K</span><span>&nbsp;</span><span>B</span><span>A</span><span>Y</span><span>&nbsp;</span><span>R</span><span>E</span><span>C</span><span>O</span><span>R</span><span>D</span><span>S</span></div>
-    <div class="bar"><i id="bo6-load-i"></i></div>
-    <div class="p"><span>LOADING</span><span id="bo6-load-p">0%</span></div>
-  </div>
-</div>
-<script>
-(function(){
-  var el=document.getElementById("bo6-load"),bar=document.getElementById("bo6-load-i"),pc=document.getElementById("bo6-load-p");
-  var reduce=matchMedia("(prefers-reduced-motion: reduce)").matches,DUR=reduce?500:2300,t0=performance.now(),ready=false,gone=false;
-  document.documentElement.style.overflow="hidden";
-  document.addEventListener("DOMContentLoaded",function(){ready=true});
-  function finish(){if(gone)return;gone=true;bar.style.width="100%";pc.textContent="100%";el.classList.add("done");document.documentElement.style.overflow="";setTimeout(function(){el.remove()},500)}
-  function step(now){
-    if(gone)return;var u=Math.min(1,(now-t0)/DUR),e=1-Math.pow(1-u,2.2),v=Math.round((ready?e:Math.min(e,.92))*100);
-    bar.style.width=v+"%";pc.textContent=v+"%";
-    if(u>=1&&ready)finish();else requestAnimationFrame(step);
-  }
-  requestAnimationFrame(step);el.addEventListener("click",finish);setTimeout(finish,7000);
-  window.addEventListener("message",function(ev){var h=ev.data&&ev.data.bo6h,f=document.querySelector("#bo6-takeover iframe");if(h&&f)f.style.height=Math.ceil(h)+"px"});
-})();
-</script>
-
 <div id="siteWrap">
 
 <!-- ===================== TOP BAR ===================== -->
@@ -586,8 +529,13 @@ header{background:rgba(4,8,26,.86)}
   </div>
 </header>
 
-<!-- ===== BO6 TAKEOVER: the lobby is the first thing on the home page ===== -->
-<section id="bo6-takeover" aria-label="BO6 lobby"><iframe src="bo6.html?embed=1" title="BO6 lobby: countdown to 11.27" loading="eager"></iframe></section>
+<!-- ===== CHRISTMAS: home banner (replaces the BO6 lobby; remove this section after the holidays) ===== -->
+<section class="xm-banner" aria-label="Christmas at the Creek">
+  <p class="xm-k">Dec 2026 &middot; Creek Bay Records</p>
+  <h2>Christmas at the Creek</h2>
+  <p class="xm-s">Every release is wrapped under the tree. Ring an ornament, open a gift.</p>
+  <div class="xm-b"><a class="xm-btn" href="christmas.html">Open the tree</a><a class="xm-btn ghost" href="christmas-crew.html">Meet the crew</a></div>
+</section>
 
 <!-- ===================== HERO ===================== -->
 <section class="hero" id="top">
