@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-18T18:28:16.003Z",
+  "updated": "2026-12-25T19:29:03.393Z",
   "releases": {
     "turboslidechamp": {
       "spotifyName": "turboslidechamp",
@@ -378,6 +378,14 @@
     "creekbay": {
       "spotifyName": "Creek Bay Records",
       "official": [
+        {
+          "id": "1pCDN2EniWmkpXNs1V4Ils",
+          "title": "RED LIGHT, GREEN LIGHT",
+          "releaseDate": "2026-12-20",
+          "type": "single",
+          "cover": "https://i.scdn.co/image/ab67616d0000b27320b40fde2b689c20585ff894",
+          "url": "https://open.spotify.com/album/1pCDN2EniWmkpXNs1V4Ils"
+        },
         {
           "id": "72rQbAxlprwreSo6Xk7FIU",
           "title": "INTRO MUSIC TO A FILM",
