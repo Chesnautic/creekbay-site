@@ -54,47 +54,6 @@
     }
   }).catch(() => {});
 
-  /* ---- TV ---- */
-  const scr = $('#scr'), vid = $('#tv-vid'), snd = $('#tv-snd'), hold = $('#tv-hold');
-  const radio = $('#radio-audio');
-  const sayTv = () => { snd.textContent = vid.muted ? 'Sound on' : 'Mute'; hold.textContent = vid.paused ? 'Play' : 'Pause'; };
-  ['play', 'pause', 'volumechange'].forEach(e => vid.addEventListener(e, sayTv));
-  snd.addEventListener('click', () => { vid.muted = !vid.muted; if (!vid.muted) { radio.pause(); vid.play().catch(() => {}); } });
-  hold.addEventListener('click', () => vid.paused ? vid.play().catch(() => {}) : vid.pause());
-  let held = false;
-  hold.addEventListener('click', () => { held = vid.paused; });
-  new IntersectionObserver(([e]) => { if (e.isIntersecting) { if (!held && !calm && !vid.hidden) vid.play().catch(() => {}); } else vid.pause(); }, { threshold: .25 }).observe(scr);
-  $$('#channels button').forEach((b, i) => b.addEventListener('click', () => {
-    $$('#channels button').forEach(x => x.setAttribute('aria-pressed', x === b));
-    $('iframe', scr)?.remove();
-    const yt = b.dataset.yt;
-    vid.hidden = !!yt; snd.hidden = hold.hidden = !!yt;
-    $('#tv-osd').textContent = `CH ${String(i + 1).padStart(2, '0')}`; $('#tv-osd').hidden = !!yt;
-    $('#tv-now').textContent = b.dataset.now;
-    const out = $('#tv-out'); out.hidden = !yt;
-    if (yt) {
-      vid.pause(); radio.pause(); out.href = `https://www.youtube.com/watch?v=${yt}`;
-      const f = document.createElement('iframe');
-      f.src = `https://www.youtube-nocookie.com/embed/${yt}?autoplay=1`; f.title = b.dataset.now;
-      f.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen'; f.allowFullscreen = true;
-      scr.append(f);
-    } else vid.play().catch(() => {});
-    scr.classList.remove('flip'); void scr.offsetWidth; scr.classList.add('flip');
-  }));
-  sayTv();
-
-  /* ---- radio ---- */
-  const songs = $$('#radio button'), PLAY = 'M5 3l15 9-15 9z', STOP = 'M5 4h5v16H5zM14 4h5v16h-5z';
-  let cur = null;
-  const sayRadio = () => songs.forEach(b => { const on = b === cur && !radio.paused; b.setAttribute('aria-pressed', on); $('path', b).setAttribute('d', on ? STOP : PLAY); });
-  songs.forEach(b => b.addEventListener('click', () => {
-    if (b === cur && !radio.paused) return radio.pause();
-    if (b !== cur) { cur = b; radio.src = b.dataset.src; }
-    vid.muted = true; radio.play().catch(sayRadio);
-  }));
-  ['play', 'pause', 'ended'].forEach(e => radio.addEventListener(e, sayRadio));
-  radio.addEventListener('timeupdate', () => { if (cur && radio.duration) $('u', cur).style.transform = `scaleX(${radio.currentTime / radio.duration})`; });
-
   /* ---- crew: hover or tab through the faces to change the big picture ---- */
   const big = $('#big');
   $$('#faces a').forEach(a => {

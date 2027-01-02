@@ -1,9 +1,10 @@
-/* Paper Plane: tap to fly the plane, grab tapes, dodge Lonny's spiders. */
+/* Flutter: tap to fly the Creek Bay butterfly, grab tapes, dodge Lonny's spiders. */
 (() => {
   const cv = document.getElementById('flutter'), g = cv.getContext('2d'), W = 800, H = 450;
   const ov = document.getElementById('fl-ov'), msg = document.getElementById('fl-msg'), go = document.getElementById('fl-go');
   const sEl = document.getElementById('fl-score'), bEl = document.getElementById('fl-best');
   const dpr = Math.min(2, devicePixelRatio || 1); cv.width = W * dpr; cv.height = H * dpr;
+  const wings = new Image(); wings.src = 'assets/butterfly.webp'; wings.onload = () => paint();
   const INK = '#0a1c48';
   let best = 0; try { best = +localStorage.getItem('cb-flutter') || 0; } catch {}
   bEl.textContent = best;
@@ -41,10 +42,10 @@
         g.fillStyle = '#ff7a1a'; g.fillRect(o.x - 21, b - 12, 42, 18); ell(o.x - 10, b - 2, 5, 5, '#fff'); ell(o.x + 10, b - 2, 5, 5, '#fff');
       }
     }
-    const tri = (c, pts) => { g.beginPath(); pts.forEach(([a, b], i) => i ? g.lineTo(a, b) : g.moveTo(a, b)); g.closePath(); g.fillStyle = c; g.fill(); g.lineWidth = 5; g.lineJoin = 'round'; g.strokeStyle = INK; g.stroke(); };
-    g.save(); g.translate(170, y); g.rotate(Math.max(-.35, Math.min(.5, v / 900)));
-    tri('#ffb27a', [[46, -4], [-26, 8], [-12, 32]]); tri('#fff', [[46, -4], [-52, -30], [-26, 8]]); tri('#ff7a1a', [[46, -4], [-26, 8], [-34, 22]]);
-    g.restore();
+    if (wings.complete && wings.naturalWidth) {
+      const f = Math.floor(t * 26) % 19; g.save(); g.translate(170, y); g.rotate(Math.max(-.35, Math.min(.5, v / 900)));
+      g.drawImage(wings, f * 240, 0, 240, 180, -68, -51, 136, 102); g.restore();
+    }
   }
   const end = () => {
     live = false; cancelAnimationFrame(raf);

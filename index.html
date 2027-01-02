@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <title>Creek Bay Records</title>
-<meta name="claude:search" content="Homepage of the Creek Bay Records label, styled like a 2000s TV channel website. Shows the next concert with a countdown, a clickable illustrated map, a TV and radio player, a filterable tape shelf, a character-select crew picker and a small butterfly arcade game.">
+<meta name="claude:search" content="Homepage of the Creek Bay Records label, styled like a 2000s TV channel website. Shows the next concert with a countdown, a clickable illustrated map, a TV with music channels, a filterable tape shelf, a character-select crew picker and a small butterfly arcade game.">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="description" content="Creek Bay Records is an independent, artist-run label in Central Florida. See the next show, watch videos, play tapes and meet the crew.">
 <link rel="icon" href="/favicon.ico" sizes="48x48">
@@ -80,27 +80,23 @@
     </nav>
   </section>
 
-  <!-- WATCH + RADIO. To add a video, copy a button and change data-yt (YouTube id) and data-now. -->
+  <!-- WATCH. To add a video, copy a button and change data-yt (YouTube id) and data-now. Songs use data-src; see assets/tv.js. -->
   <section class="sec watch" id="watch">
     <div class="hd"><h2>Creek Bay TV</h2><a class="lk" href="https://youtube.com/@creekbayrecords" target="_blank" rel="noopener">More on YouTube</a></div>
     <div class="row">
       <div class="tv">
-        <div class="scr" id="scr"><video id="tv-vid" src="channels/clips/out.mp4" poster="channels/clips/out.jpg" muted loop playsinline preload="none" aria-label="Clip for Hurt People, Hurt People by pkcentraL"></video><span class="osd" id="tv-osd" aria-hidden="true">CH 01</span></div>
+        <div class="scr" id="scr"><video id="tv-vid" src="channels/clips/out.mp4" poster="channels/clips/out.jpg" muted loop playsinline preload="none" aria-label="Clip for Hurt People, Hurt People by pkcentraL"></video><canvas id="tv-art" width="960" height="640" hidden></canvas><span class="osd" id="tv-osd" aria-hidden="true">CH 01</span></div>
         <div class="dash"><p id="tv-now" aria-live="polite">Hurt People, Hurt People</p><button class="cb-btn" id="tv-hold" type="button">Play</button><button class="cb-btn" id="tv-snd" type="button">Sound on</button><a class="cb-btn" id="tv-out" target="_blank" rel="noopener" hidden>Open on YouTube</a></div>
       </div>
-      <div class="side">
-        <div><h3>Channels</h3><div class="chs" id="channels">
-          <button type="button" aria-pressed="true" data-now="Hurt People, Hurt People"><i>01</i><span><b>Hurt People, Hurt People</b>pkcentraL</span></button>
-          <button type="button" aria-pressed="false" data-yt="EVHUN5rQRqY" data-now="Rot, official visualizer"><i>02</i><span><b>Rot</b>Ura, official visualizer</span></button>
-          <button type="button" aria-pressed="false" data-yt="izzJ05y2B1E" data-now="Plagiarism, official video"><i>03</i><span><b>Plagiarism</b>Official video</span></button>
-          <button type="button" aria-pressed="false" data-yt="DKsrdnOrMhk" data-now="Studio Sessions vlog"><i>04</i><span><b>Studio Sessions</b>Creek Bay vlog</span></button>
-        </div></div>
-        <div><h3>Radio</h3><div class="chs radio" id="radio">
-          <button type="button" aria-pressed="false" data-src="bo6-preview.mp3"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3l15 9-15 9z"/></svg><span><b>BO6</b>E The Experience</span><span class="bar" aria-hidden="true"><u></u></span></button>
-          <button type="button" aria-pressed="false" data-src="pk-snippet.mp3"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3l15 9-15 9z"/></svg><span><b>Hurt People, Hurt People</b>pkcentraL</span><span class="bar" aria-hidden="true"><u></u></span></button>
-          <button type="button" aria-pressed="false" data-src="assets/media/6e466e1564.mp3"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3l15 9-15 9z"/></svg><span><b>Dreaming</b>TheLonnyWeb</span><span class="bar" aria-hidden="true"><u></u></span></button>
-        </div><audio id="radio-audio" preload="none"></audio></div>
-      </div>
+      <div class="side"><h3>Channels</h3><div class="chs" id="channels">
+          <button type="button" aria-pressed="true" data-src="pk-snippet.mp3" data-now="Hurt People, Hurt People"><i>01</i><span><b>Hurt People, Hurt People</b>pkcentraL</span></button>
+          <button type="button" aria-pressed="false" data-src="bo6-preview.mp3" data-art="bo6" data-now="BO6"><i>02</i><span><b>BO6</b>E The Experience</span></button>
+          <button type="button" aria-pressed="false" data-src="assets/media/1becd8feb1.mp3" data-art="turbo" data-now="TurboSlideChamp"><i>03</i><span><b>TurboSlideChamp</b>Song preview</span></button>
+          <button type="button" aria-pressed="false" data-src="assets/media/6e466e1564.mp3" data-art="dreaming" data-now="Dreaming"><i>04</i><span><b>Dreaming</b>TheLonnyWeb</span></button>
+          <button type="button" aria-pressed="false" data-yt="EVHUN5rQRqY" data-now="Rot"><i>05</i><span><b>Rot</b>Ura, official visualizer</span></button>
+          <button type="button" aria-pressed="false" data-yt="izzJ05y2B1E" data-now="Plagiarism"><i>06</i><span><b>Plagiarism</b>Official video</span></button>
+          <button type="button" aria-pressed="false" data-yt="DKsrdnOrMhk" data-now="Studio Sessions"><i>07</i><span><b>Studio Sessions</b>Creek Bay vlog</span></button>
+        </div><audio id="tv-audio" preload="none" loop></audio></div>
     </div>
   </section>
 
@@ -152,9 +148,9 @@
   <!-- ARCADE -->
   <section class="sec arcade" id="arcade">
     <div class="row">
-      <div><h2>Paper Plane</h2><p>Fly the plane, grab the tapes, stay away from Lonny’s spiders. Tap or press space to lift.</p>
+      <div><h2>Flutter</h2><p>Fly the butterfly, grab the tapes, stay away from Lonny’s spiders. Tap or press space to flap.</p>
         <div class="score"><div><b id="fl-score">0</b>tapes</div><div><b id="fl-best">0</b>your best</div></div></div>
-      <div class="cab"><canvas id="flutter" width="800" height="450" tabindex="0" role="img" aria-label="Paper Plane game. Press space to lift."></canvas><div class="ov" id="fl-ov"><p id="fl-msg" aria-live="polite">Ready?</p><button class="cb-btn y" id="fl-go" type="button">Play</button></div></div>
+      <div class="cab"><canvas id="flutter" width="800" height="450" tabindex="0" role="img" aria-label="Flutter game. Press space to flap."></canvas><div class="ov" id="fl-ov"><p id="fl-msg" aria-live="polite">Ready?</p><button class="cb-btn y" id="fl-go" type="button">Play</button></div></div>
     </div>
   </section>
 
@@ -201,6 +197,7 @@
 </footer>
 <script src="assets/site.js"></script>
 <script src="assets/home.js"></script>
+<script src="assets/tv.js" defer></script>
 <script src="assets/arcade.js"></script>
 </body>
 </html>
