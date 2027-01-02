@@ -36,10 +36,6 @@
 .pl span{display:inline-block;position:relative;margin-top:-4px;background:var(--white);border-radius:999px;padding:6px 15px 7px;font:400 clamp(14px,1.5vw,18px)/1.1 var(--show);box-shadow:0 4px 0 var(--navy);white-space:nowrap}
 .pl:active svg{transform:scale(.97)}
 .st{fill:none;stroke:#0a1c48;stroke-width:5;stroke-linejoin:round;stroke-linecap:round}
-.fly-by{position:absolute;width:10%;aspect-ratio:4/3;left:-12%;top:34%;pointer-events:none;animation:cross 26s linear infinite}
-.wing{display:block;width:100%;height:100%;background:url(butterfly.webp) 0 0/1900% 100%;animation:flap 1.1s steps(18) infinite}
-@keyframes flap{to{background-position:100% 0}}
-@keyframes cross{30%{translate:0 -60%}60%{translate:0 50%}to{left:106%}}
 
 /* watch + radio */
 .watch{background:var(--navy);color:var(--white)}
@@ -146,9 +142,8 @@ a.card{transition:transform .18s var(--ease)}
   .map .wide{display:none}.map .tall{display:block}
   .pl{left:var(--mx);top:var(--my);width:34%}
   .pl span{font-size:14px;padding:6px 10px 7px;margin-inline:-20px}
-  .fly-by{width:22%;left:-24%}
   .tv{padding:12px 12px 10px;border-radius:24px 24px 30px 30px}
   .guide a{grid-template-columns:1fr auto;gap:4px 14px}.guide time{grid-column:1/-1;font-size:16px}
 }
 @media(max-width:560px){.shelf{grid-template-columns:repeat(2,minmax(0,1fr));gap:22px 14px}}
-@media(prefers-reduced-motion:reduce){.fly-by{animation:none;left:44%;top:60%}.wing,.scr.flip::after{animation:none}.scr.flip::after{display:none}}
+@media(prefers-reduced-motion:reduce){.scr.flip::after{animation:none}.scr.flip::after{display:none}}
