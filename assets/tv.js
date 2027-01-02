@@ -28,16 +28,23 @@
       const w = 400 + b * 46; g.save(); g.translate(W / 2, H / 2 - 20); g.rotate(Math.sin(t * 1.4) * .05); g.fillStyle = '#0a1c48'; g.fillRect(-w / 2 + 14, -w / 2 + 16, w, w); g.restore();
       put('cover-bo6', W / 2, H / 2 - 20, w, Math.sin(t * 1.4) * .05);
     },
-    // Turbo: his creature fires on the beat under a bouncing doodle
+    // Turbo: TURBO fills the screen and slams on the beat, doodle-face wallpaper behind, creature firing in front
     turbo(b, m, h) {
-      fill('#a6e22e'); g.fillStyle = '#8fcf1c';
-      const o = (t * 60) % 160; for (let y = -1; y < 9; y++) for (let x = -1; x < 14; x++) if ((x + y) & 1) g.fillRect(x * 80 - o, y * 80, 80, 80);
-      const tri = (v, n) => Math.abs((v % (2 * n)) - n), fx = 150 + tri(t * 150, 260), fy = 112 + tri(t * 70, 70), k = b > .62 ? b : 0;
-      if (k) { g.strokeStyle = '#ff7a1a'; g.lineWidth = 10 * k; g.lineCap = 'round'; g.setLineDash([46, 30]); g.lineDashOffset = t * 1400; g.beginPath(); g.moveTo(430, 318); g.lineTo(-20, 318); g.stroke(); g.setLineDash([]); }
-      put('tv-face', fx, fy, 230 + m * 50, Math.sin(t * 3) * .18 + k * .25);
-      put('tv-ogre', 690 + k * 22, 410 + k * 5, 500, k * .03);
-      if (k) { g.fillStyle = '#ffd31a'; g.beginPath(); for (let i = 0; i < 18; i++) { const r = (i % 2 ? 22 : 62) * (.6 + k * .5), a = i * Math.PI / 9 + t * 9; g.lineTo(440 + k * 22 + r * Math.cos(a), 318 + r * Math.sin(a)); } g.fill(); }
-      g.fillStyle = '#0a1c48'; for (let i = 0; i < 48; i++) if ((i + Math.floor(t * 6)) & 1) g.fillRect(i * 20, H - 20, 20, 20);
+      const k = b > .55 ? b : 0, q = 120, o = (t * 50) % (q * 2);
+      fill('#a6e22e');
+      for (let y = -2; y < 7; y++) for (let x = -2; x < 11; x++) if ((x + y) & 1) { const px = x * q + o, py = y * q + o / 2; g.fillStyle = '#8fcf1c'; g.fillRect(px, py, q, q); g.globalAlpha = .5; put('tv-face', px + q / 2, py + q / 2, 84 + m * 18, Math.sin(t * 2 + x) * .25); g.globalAlpha = 1; }
+      g.font = '400 300px "Titan One", sans-serif'; g.textBaseline = 'alphabetic'; g.textAlign = 'center'; g.lineJoin = 'round';
+      const word = 'TURBO', ws = [...word].map(c => g.measureText(c).width), sx = 900 / ws.reduce((a, c) => a + c, 0), hues = ['#ff7a1a', '#ffd31a', '#ff6f9c', '#fff', '#ff7a1a'];
+      let x = 30;
+      [...word].forEach((c, n) => {
+        const w = ws[n] * sx, v = [b, m, b, h, b][n];
+        g.save(); g.translate(x + w / 2, 430 - Math.max(0, Math.sin(t * 6 - n * .9)) * 16 - v * 34); g.rotate(Math.sin(t * 2.4 + n * 1.3) * .035 + (n % 2 ? -k : k) * .03); g.scale(sx * .97, 1.62 + v * .2);
+        g.fillStyle = g.strokeStyle = '#0a1c48'; g.lineWidth = 26; for (let d = 22; d >= 0; d -= 5.5) { g.strokeText(c, d * .6, d); g.fillText(c, d * .6, d); }
+        g.fillStyle = hues[n]; g.fillText(c, 0, 0); g.restore(); x += w;
+      });
+      if (k) { g.strokeStyle = '#fff'; g.lineWidth = 12 * k; g.lineCap = 'round'; g.setLineDash([60, 34]); g.lineDashOffset = -t * 1500; g.beginPath(); g.moveTo(460, 462); g.lineTo(-20, 462); g.stroke(); g.setLineDash([]); }
+      put('tv-ogre', 690 + k * 20, 522 + k * 4, 380, k * .03);
+      if (k) for (const [c, s] of [['#0a1c48', 1.25], ['#ffd31a', 1], ['#fff', .5]]) { g.fillStyle = c; g.beginPath(); for (let i = 0; i < 18; i++) { const r = (i % 2 ? 24 : 66) * (.6 + k * .5) * s, a = i * Math.PI / 9 + t * 9; g.lineTo(478 + k * 20 + r * Math.cos(a), 462 + r * Math.sin(a)); } g.fill(); }
     },
     // Dreaming: a red web that trembles with the song, the Limerence cover and its echoes
     dreaming(b, m, h) {
@@ -79,7 +86,8 @@
     $('#scr iframe')?.remove(); stop(); held = false;
     const d = b.dataset, yt = d.yt; cur = b; art = d.art || null; t = 0;
     vid.hidden = !!(yt || art); cv.hidden = !art; snd.hidden = hold.hidden = !!yt;
-    const osd = $('#tv-osd'), out = $('#tv-out'); osd.textContent = `CH ${String(i + 1).padStart(2, '0')}`; osd.hidden = !!yt; out.hidden = !yt;
+    const osd = $('#tv-osd'), out = $('#tv-out'); osd.textContent = `CH ${String(i + 1).padStart(2, '0')}`; osd.hidden = !!yt || art === 'turbo'; // TURBO needs that corner
+    out.hidden = !yt;
     $('#tv-now').textContent = d.now;
     if (yt) {
       aud.removeAttribute('src'); out.href = `https://www.youtube.com/watch?v=${yt}`;
