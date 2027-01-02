@@ -1,0 +1,82 @@
+/* Artist, news and playlist pages. Loads after each page's own styles and repaints them. */
+.in{--ink:#fff;--paper:var(--navy);--paper-pure:#fff;--ash:var(--soft);--ash-dk:var(--soft);--accent:#b84300;--line-d:#cfe0f7;--line-l:#cfe0f7;--sec-orange:var(--yellow);--bar:0px;--hero:var(--yellow)}
+.in .cb-shell{display:block}
+.in .wrap{padding:0 clamp(18px,4.4vw,56px)}
+/* type: one display face, no tiny spaced capitals */
+.in :is(.m-name,.article-title,.music-row,.rg-t,.details-grid .v,.poison-card-title),.in .m-bio h2,.in .drop-meta h3,.in .sec-head h2,.in .news-item h4,.in .poison-hero h1{font-family:var(--show);font-weight:400;letter-spacing:0}
+.in :is(.back,.back-link,.m-eyebrow,.m-label,.article-tag,.article-meta,.article-cta,.idx,.date,.more,.go,.num,.ld-go,.tag,.rg-y,.rg-badge,.pp-title,.pp-time,.playlist-link,.k){font-family:var(--text);letter-spacing:0;text-transform:none;font-size:16px;font-weight:800;color:var(--soft)}
+.in :is(.m-label){font:400 28px/1.1 var(--show);color:var(--navy);margin-bottom:20px}
+/* artist hero */
+.in .m-hero:not(.pk-hero,.e-hero){background:var(--hero);padding:56px 0 44px;border:0;position:relative}
+.in .m-hero:not(.pk-hero,.e-hero) :is(.back,.m-eyebrow){color:var(--navy)}
+.in .m-eyebrow{margin:26px 0 8px}
+.in .m-name{font-size:clamp(44px,10.5vw,128px);line-height:.92;text-transform:none;overflow-wrap:anywhere}
+.in .m-hero:not(.pk-hero,.e-hero)::after{content:"";display:block;height:28px;margin:44px 0 -44px;background:repeating-conic-gradient(var(--navy) 0 25%,#fff 0 50%) 0 0/28px 28px}
+.p-turboslidechamp{--hero:var(--lime)}.p-thelonnyweb{--hero:var(--sky)}.p-ura{--hero:var(--pink)}.p-00hunnid{--hero:var(--orange)}.p-gaby-go{--hero:var(--pink)}.p-black-ice{--hero:var(--sky)}.p-fotojoint{--hero:var(--lime)}
+/* the two custom heroes keep their own dark look */
+.in :is(.pk-hero,.e-hero){--paper:#f4f1e9;--ash:#d5d9e6;--line-d:#ffffff29;height:min(100svh,720px)}
+.in :is(.pk-hero,.e-hero) :is(.back,.m-eyebrow){color:#fff;text-shadow:0 1px 4px #000}
+.in .pk-hero .back,.in .e-back{left:160px}
+.in .e-back{font:800 16px/1.2 var(--text);letter-spacing:0;text-transform:none;color:#fff}
+.in .ch-sec{background:var(--navy);--paper:#fff;--ash:#c6d2f2;color:#fff}
+.in .ch-sec .m-label{color:#fff}
+/* sections */
+.in .m-sec{padding:clamp(40px,5.5vw,64px) 0;border:0}
+.in .m-sec:nth-of-type(even){background:#e3f1ff}
+.in .m-photo{border:0;border-radius:24px;background:#dbe9fb}
+.in .m-bio h2{font-size:clamp(30px,4vw,44px)}
+.in .m-bio p,.in .article-body p,.in .news-item p{color:var(--navy);opacity:1}
+.in .music-list{border:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:12px}
+.in .music-row{border:0;background:var(--navy);color:#fff;border-radius:18px;padding:18px 22px;font-size:23px;line-height:1.1;transition:background-color .15s,color .15s}
+.in .music-row :is(.num){display:none}.in .music-row .go{color:var(--sky);transform:none!important}
+.in .music-row .plat{transform:none!important}
+.in .cover,.in .rg-cover{border:0;border-radius:14px;background-color:var(--sky)}
+.in .rg-cover.mystery{font-family:var(--show);color:var(--navy);background:var(--yellow)}
+.in .rg-t{font-size:18px;line-height:1.15;overflow-wrap:anywhere}
+.in .rg-badge{border:0;background:var(--yellow);color:var(--navy);border-radius:6px;padding:0 8px;font-size:14px}
+.in .drop-meta h3{overflow-wrap:anywhere}
+.in .drop-meta .tag{color:#b84300}
+.in .ld-go{border-bottom:3px solid var(--orange);color:var(--navy)}
+.in .player{background:#fff;border:0;border-radius:22px;box-shadow:inset 0 0 0 4px var(--navy)}
+.in .pp{background:var(--orange);border:0;color:var(--navy)}
+.in .pp-bar{height:10px;border-radius:9px;background:#cfe0f7}.in .pp-fill{background:var(--orange);border-radius:9px}
+.in .pg-item,.in .am-embed{border:0;border-radius:16px}
+/* news + articles */
+.in .sec{padding:clamp(40px,5.5vw,70px) 0}
+.in .article-hero{padding:60px 0 40px}
+.in .article-title{font-size:clamp(34px,5.4vw,60px);line-height:1.02;max-width:20ch;text-wrap:balance}
+.in .back-link{margin-bottom:22px}
+.in .article-cta{background:var(--navy);color:#fff;border:0;font:400 20px/1.1 var(--show);padding:16px 28px}
+.in .article-embed{border:0;border-radius:18px;overflow:hidden}
+.in .details-grid{background:none;border:0;gap:12px}
+.in .details-grid div div{padding:0;background:none}
+.in .details-grid>div{background:#e3f1ff;border-radius:16px;padding:16px 20px}
+.in .details-grid .k{margin-bottom:2px}.in .details-grid .v{color:var(--navy);font-size:20px;line-height:1.15}
+.p-playlists .sec--light{background:var(--blue);color:#fff;--ash-dk:#fff}
+.p-news .sec--light{background:none;padding-top:0!important}
+.in .news-list{background:none;border:0;gap:16px;grid-template-columns:repeat(3,minmax(0,1fr))!important}
+.in .news-item{background:#e3f1ff;border-radius:22px;padding:24px;min-height:0;color:var(--navy)}
+.in .news-item:nth-child(4n+1){background:var(--yellow)}.in .news-item:nth-child(4n+2){background:var(--sky)}.in .news-item:nth-child(4n+3){background:var(--lime)}.in .news-item:nth-child(4n){background:#ffb3cb}
+.in .news-item h4{font-size:24px;line-height:1.1;margin-top:8px;text-wrap:balance;overflow-wrap:anywhere}
+.in .news-item :is(.date,.more){color:var(--navy)}
+.in .news-item .more{text-decoration:underline;text-decoration-thickness:3px;text-underline-offset:5px}
+/* playlists */
+.in .sec-head{margin-bottom:22px}.in .sec-head h2{font-size:clamp(34px,5vw,56px);line-height:1}
+.p-playlists .sec--light :is(.idx,p,a,h2){color:#fff}
+.in .sec-head .idx{color:var(--soft)}
+.in :is(.back,.back-link):hover{color:var(--navy);text-decoration:underline;text-underline-offset:4px}
+@media(hover:hover){.in .music-row:hover{background:var(--yellow);color:var(--navy)}.in .music-row:hover .go{color:var(--navy)}.in .news-item{transition:transform .18s var(--ease)}.in .news-item:hover{transform:rotate(-1deg) scale(1.02)}.in .article-cta:hover{background:var(--yellow);color:var(--navy)}}
+@media(max-width:900px){.in .news-list{grid-template-columns:repeat(2,minmax(0,1fr))!important}.in .pk-hero .back,.in .e-back{left:120px}}
+@media(max-width:620px){.in .news-list,.in .details-grid{grid-template-columns:minmax(0,1fr)!important}.in .m-intro{grid-template-columns:minmax(0,1fr)}.in .article-hero,.in .m-hero:not(.pk-hero,.e-hero){padding-top:48px}}
+/* Pick Your Poison stays a dark room inside the new frame */
+.p-poison{--ink:#0b0b0b;--paper:#f4f1e9;--ash:#c9c5bb;--ash-dk:#c9c5bb}
+.p-poison .cb-shell{background:#0b0b0b;color:#f4f1e9}
+.p-poison .cb-shell :is(.poison-card,.poison-card-body){background:#0b0b0b;color:#f4f1e9}
+.p-poison .cb-shell :is(.poison-card-title,.poison-card-cta){color:#f4f1e9}
+.p-poison .cb-shell :is(.poison-card-tag,.poison-card-artist,.poison-hero p){color:#c9c5bb}
+.in .tracklist-ol .tt{color:var(--navy);font-family:var(--text);font-weight:700}
+.in .tracklist-ol :is(.tn,.tf){color:var(--soft);font-family:var(--text);font-size:14px}
+.p-playlists .cb-shell .sec--light .sec-head .idx{color:#fff}
+.p-pkcentral .cb-shell .ch-count .k{color:#cfe0f7}
+.in .article-cta{margin:0 10px 10px 0!important}
+.in .cb-shell li{color:var(--navy)}

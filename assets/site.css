@@ -1,0 +1,74 @@
+/* Creek Bay Channel: shared look for every page.
+   Colours, type, header tabs, footer. Page-specific styles live in home.css and inner.css. */
+@font-face{font-family:"Titan One";src:url(fonts/titan.woff2) format("woff2");font-display:swap}
+@font-face{font-family:"Rounded";src:url(fonts/rounded-500.woff2) format("woff2");font-weight:500;font-display:swap}
+@font-face{font-family:"Rounded";src:url(fonts/rounded-800.woff2) format("woff2");font-weight:800;font-display:swap}
+@font-face{font-family:"VT323";src:url(fonts/vt323.woff2) format("woff2");font-display:swap}
+:root{
+  --navy:#0a1c48;--blue:#1267d6;--sky:#7fd0ff;--orange:#ff7a1a;--yellow:#ffd31a;--lime:#a6e22e;--pink:#ff6f9c;--white:#fff;
+  --soft:#40507a;--show:"Titan One","Arial Rounded MT Bold",system-ui,sans-serif;--text:"Rounded","Arial Rounded MT Bold",Verdana,sans-serif;
+  --ease:cubic-bezier(.23,1,.32,1);--page:1180px
+}
+html{scroll-behavior:smooth;scroll-padding-top:20px;overflow-x:clip;-webkit-tap-highlight-color:transparent}
+body.cb{margin:0;color:var(--navy);font:500 17px/1.55 var(--text);overflow-x:clip;
+  background:var(--blue) radial-gradient(circle at 50% 50%,#1e77e6 0 31%,transparent 31.5%) 0 0/120px 120px}
+.cb *,.cb *::before,.cb *::after{box-sizing:border-box}
+.cb :focus-visible{outline:4px solid var(--yellow);outline-offset:3px;box-shadow:0 0 0 3px var(--navy);border-radius:8px}
+.cb ::selection{background:var(--yellow);color:var(--navy)}
+.skip{position:absolute;left:12px;top:-80px;z-index:99;background:var(--yellow);color:var(--navy);padding:12px 18px;border-radius:0 0 12px 12px;font-weight:800}
+.skip:focus{top:0}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+
+/* ---- header: logo card + folder tabs ---- */
+.cb .cb-head{position:relative;inset:auto;z-index:50;height:auto;background:none;border:0;backdrop-filter:none;
+  width:min(var(--page),100% - 32px);margin:0 auto;padding:22px 0 0;display:flex;align-items:flex-end;justify-content:space-between;gap:20px}
+.cb-logo{flex:none;width:118px;margin:0 0 -34px 18px;position:relative;z-index:3;rotate:-5deg;transition:rotate .2s var(--ease),scale .2s var(--ease)}
+.cb-logo img{display:block;width:100%;height:auto;border-radius:10px;box-shadow:0 6px 0 var(--navy)}
+.cb-tabs{display:flex;gap:6px;align-items:flex-end;padding-right:22px}
+.cb-tabs a{display:block;padding:13px 20px 12px;border-radius:16px 16px 0 0;background:var(--c);color:var(--navy);font:400 19px/1 var(--show);text-decoration:none;
+  transform-origin:50% 100%;transition:padding .16s var(--ease)}
+.cb-tabs a[aria-current]{background:var(--white);padding-top:20px}
+.cb-tabs a:active,.cb-btn:active{transform:translateY(2px)}
+.cb-menu{display:none;border:0;cursor:pointer;background:var(--yellow);color:var(--navy);font:400 20px/1 var(--show);padding:14px 20px;border-radius:16px 16px 0 0;min-height:48px;touch-action:manipulation}
+.cb-shell{width:min(var(--page),100% - 32px);margin:0 auto;background:var(--white);border-radius:28px;overflow:clip;position:relative;z-index:1}
+
+.cb-btn{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:12px 26px;border:0;border-radius:999px;cursor:pointer;
+  background:var(--navy);color:var(--white);font:400 20px/1.1 var(--show);text-decoration:none;touch-action:manipulation;transition:background-color .16s,color .16s,transform .12s var(--ease)}
+.cb-btn.y{background:var(--yellow);color:var(--navy)}
+@media(hover:hover){
+  .cb-logo:hover{rotate:3deg;scale:1.05}
+  .cb-tabs a:hover{padding-top:20px}
+  .cb-btn:hover{background:var(--white);color:var(--navy)}
+}
+
+/* ---- footer ---- */
+.cb .cb-foot{text-align:left;width:min(var(--page),100% - 32px);margin:22px auto 34px;padding:0;border:0;background:var(--navy);color:var(--white);border-radius:28px;overflow:clip;position:relative;z-index:1}
+.checks{height:28px;background:repeating-conic-gradient(var(--navy) 0 25%,var(--white) 0 50%) 0 0/28px 28px}
+.cb-foot .in{display:grid;grid-template-columns:1.5fr 1fr 1fr 1fr;gap:36px;padding:42px clamp(22px,4vw,48px) 30px}
+.cb .cb-foot h2{font:400 24px/1.1 var(--show);margin:0 0 12px;letter-spacing:0}
+.cb .cb-foot p{margin:0 0 14px;max-width:34ch;color:#cfdcff}
+.cb-foot ul{list-style:none;margin:0;padding:0}
+.cb-foot li a{display:inline-block;padding:6px 0;color:var(--white);text-decoration:none}
+.cb-foot li a:hover{color:var(--yellow);text-decoration:underline;text-underline-offset:4px}
+.cb-foot form{display:flex;gap:8px;max-width:360px}
+.cb-foot input[type=email]{flex:1;min-width:0;border:0;border-radius:999px;padding:0 18px;height:50px;font:500 16px var(--text);color:var(--navy);background:var(--white)}
+.cb-foot form .cb-btn{min-height:50px;padding:0 20px;font-size:18px}
+.cb .cb-foot .st{min-height:1.6em;margin:10px 0 0;color:var(--yellow)}
+.cb .cb-foot .end{margin:0;max-width:none;padding:0 clamp(22px,4vw,48px) 26px;color:#b9c9f5;font-size:15px}
+
+@media(max-width:900px){
+  .cb .cb-head{flex-wrap:wrap;padding-top:14px;row-gap:0}
+  .cb-logo{width:88px;margin:0 0 -22px 12px}
+  .cb-menu{display:block;margin-right:20px}
+  .cb-tabs{display:none;order:3;width:100%;padding:12px 12px 34px 112px;margin-bottom:-22px;background:var(--yellow);border-radius:20px 20px 0 0;flex-direction:column;align-items:stretch;gap:2px}
+  .cb-tabs.open{display:flex}
+  .cb-tabs a,.cb-tabs a[aria-current]{background:none;padding:12px 8px;font-size:22px;border-radius:10px}
+  .cb-tabs a[aria-current]{background:var(--white)}
+  .cb-foot .in{grid-template-columns:1fr 1fr}
+  .cb-foot .in>:first-child{grid-column:1/-1}
+}
+@media(max-width:600px){
+  .cb .cb-head,.cb-shell,.cb .cb-foot{width:calc(100% - 16px)}
+  .cb-shell,.cb .cb-foot{border-radius:22px}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.cb *{transition:none!important}}
